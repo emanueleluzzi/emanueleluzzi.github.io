@@ -105,7 +105,8 @@ document.addEventListener('DOMContentLoaded', function() {
         return `<div class="paper-conference"><span class="presentations-label">Presentations:</span> ${list}</div>${note}`;
     }
 
-    function buildPaperHTML(paper) {
+    // featured: the job market paper — same behaviour as any paper, highlighted card
+    function buildPaperHTML(paper, featured = false) {
         let linksHTML = '';
         if (paper.comingSoon) {
             linksHTML = '<span class="paper-coming-soon">Draft coming soon</span>';
@@ -134,17 +135,16 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="paper-text">
                             ${paper.abstract ? `<div class="abstract-text">${paper.abstract}</div>` : ''}
                         </div>
+                        ${paper.figure ? `
                         <div class="paper-figure">
-                            ${paper.figure ? `
-                                <img src="${paper.figure}" alt="Paper Figure">
-                                ${paper.figureCaption ? `<div class="figure-caption">${paper.figureCaption}</div>` : ''}
-                            ` : ''}
-                        </div>
+                            <img src="${paper.figure}" alt="Paper Figure">
+                            ${paper.figureCaption ? `<div class="figure-caption">${paper.figureCaption}</div>` : ''}
+                        </div>` : ''}
                     </div>
                 </div>` : '';
 
         return `
-            <div class="paper-item${hasDetails ? '' : ' paper-item-static'}"${hasDetails ? ' onclick="togglePaper(this)"' : ''}>
+            <div class="paper-item${hasDetails ? '' : ' paper-item-static'}${featured ? ' paper-featured' : ''}"${hasDetails ? ' onclick="togglePaper(this)"' : ''}>
                 <div class="paper-title-section">
                     <div class="paper-title">${paper.title}</div>
                     ${paper.status ? `<div class="paper-status">${paper.status}</div>` : ''}
@@ -156,6 +156,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 ${detailsHTML}
             </div>
         `;
+    }
+
+    // ===================================
+    // POPULATE JOB MARKET PAPER
+    // ===================================
+    const jmpSlot = document.querySelector('#job-market-paper');
+    if (jmpSlot) {
+        if (CONFIG.jobMarketPaper) jmpSlot.innerHTML = buildPaperHTML(CONFIG.jobMarketPaper, true);
+        else jmpSlot.remove();
     }
 
     // ===================================

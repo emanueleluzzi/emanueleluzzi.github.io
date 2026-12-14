@@ -48,6 +48,23 @@ const CONFIG = {
         "Rohan Sen": "https://rohansen-8.github.io/research/"
     },
 
+    // Job market paper: shown first, in its own highlighted card directly under
+    // the intro. Opens with "More" like the other papers.
+    jobMarketPaper: {
+        title: "Mutual Fund Manager Beliefs",
+        coauthors: "Solo authored",
+        abstract: "This paper recovers the beliefs of active mutual fund managers from their holdings. Combining an information-theoretic approach with a model of managerial compensation, I disentangle beliefs from risk preferences and flow-based incentives. Before fees and trading costs, managers expect to outperform their benchmarks by 2.0% per year and realize 0.3%. They underestimate the risk of their active positions and overestimate returns relative to peers taking opposing factor positions within the same benchmark. The results are consistent with three dimensions of overconfidence: overestimation, overprecision, and overplacement. Recovered expectations persist over time and are positively related to their firms' published capital market assumptions. Institutional and retail funds differ in compensation incentives but have similar expectations.",
+        conference: [
+            "AFA Annual Meeting (Poster, Upcoming)",
+            "Boston University Questrom, Brown-Bag",
+            "USI Lugano, Brown-Bag"
+        ],
+        pdf: "",
+        ssrn: "",
+        slides: "",
+        comingSoon: true
+    },
+
     // Research papers
     papers: [
         {
@@ -84,21 +101,6 @@ const CONFIG = {
 
      // Work in Progress
     workInProgress: [
-        {
-            title: "Mutual Fund Manager Beliefs",
-            coauthors: "Solo authored",
-            status: "",
-            conference: [
-                "AFA Annual Meeting (Poster, Upcoming)",
-                "USI Lugano"
-            ],
-            abstract: "",
-            prizes: "",
-            slides: "",
-            comingSoon: true,
-            figure: "",
-            figureCaption: ""
-        },
         {
             title: "Optimal Variance Swaps",
             coauthors: "with Paul Schneider and Rohan Sen",

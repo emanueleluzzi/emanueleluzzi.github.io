@@ -354,6 +354,11 @@ h2 {
     box-shadow: var(--card-shadow);
 }
 
+/* Job market paper: same white card as the others, marked by position and a larger title */
+.paper-featured .paper-title {
+    font-size: 21px;
+}
+
 .paper-header {
     display: flex;
     justify-content: space-between;
