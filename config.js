@@ -59,8 +59,7 @@ const CONFIG = {
             "Boston University Questrom, Brown-Bag",
             "USI Lugano, Brown-Bag"
         ],
-        pdf: "",
-        ssrn: "",
+        link: "",
         slides: "",
         comingSoon: true
     },
@@ -71,7 +70,6 @@ const CONFIG = {
             title: "Tradable Recovery",
             coauthors: "with Paul Schneider and Rohan Sen",
             abstract: "We estimate the stochastic discount factor (SDF) through a trading strategy in delta-hedged option portfolios. We find that investor risk preferences, as revealed by the shape of the SDF, vary systematically across volatility regimes and progressively across option maturities.",
-            pdf: "",
             status: "", 
             prizes: "", 
             conference: [
@@ -83,9 +81,28 @@ const CONFIG = {
                 "University of Geneva, Brown-Bag",
                 "USI Lugano, Brown-Bag"
             ],
-            ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5634612",
+            // link: the paper itself (SSRN, arXiv or a PDF) — shown as the "Paper" button
+            link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5634612",
             slides: "",
             figure: "images/LSDFvNPO paper_pic.png",
+            figureCaption: ""
+        },
+        {
+            title: "Optimal Variance Swaps",
+            coauthors: "with Paul Schneider and Rohan Sen",
+            abstract: "Which variance swap best captures the preferences of a mean-variance investor? Variance swaps, such as the trading strategy replicating the VIX, are problematic in an investment context. We estimate the option portfolio weights and the hedge ratios replicating variance swaps that are optimal with respect to the Sharpe ratio nonparametrically.",
+            status: "",
+            prizes: "",
+            conference: [
+                // byCoauthor: true marks a talk given by a coauthor (shown with a † and a note)
+                { name: "Financial Econometrics Meets Machine Learning (FinEML)", byCoauthor: true },
+                "SoFiE Annual Conference",
+                "SFI Research Days, Gerzensee",
+                "HKUST Financial Econometrics in the Big Data Era (Poster)"
+            ],
+            link: "https://arxiv.org/pdf/2612.33918",
+            slides: "",
+            figure: "images/OptVSWAP_paper_pic.png",
             figureCaption: ""
         },
         // {
@@ -99,26 +116,8 @@ const CONFIG = {
         // },
     ],
 
-     // Work in Progress
+     // Work in Progress (section is hidden while this list is empty)
     workInProgress: [
-        {
-            title: "Optimal Variance Swaps",
-            coauthors: "with Paul Schneider and Rohan Sen",
-            status: "", 
-            conference: [
-                // byCoauthor: true marks a talk given by a coauthor (shown with a † and a note)
-                { name: "Financial Econometrics Meets Machine Learning (FinEML)", byCoauthor: true },
-                "SoFiE Annual Conference",
-                "SFI Research Days, Gerzensee",
-                "HKUST Financial Econometrics in the Big Data Era (Poster)"
-            ],
-            abstract: "Which variance swap best captures the preferences of a mean-variance investor? Variance swaps, such as the trading strategy replicating the VIX, are problematic in an investment context. We estimate the option portfolio weights and the hedge ratios replicating variance swaps that are optimal with respect to the Sharpe ratio nonparametrically.",
-            prizes: "", 
-            slides: "",
-            comingSoon: true,
-            figure: "images/OptVSWAP_paper_pic.png",
-            figureCaption: ""
-        },
     ],
     
     // Discussions/Blog posts

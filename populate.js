@@ -113,8 +113,10 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             // stopPropagation so following a link doesn't also expand the card
             const stop = 'target="_blank" rel="noopener" onclick="event.stopPropagation()"';
-            if (paper.pdf)      linksHTML += `<a href="${paper.pdf}" ${stop}>PDF</a>`;
-            if (paper.ssrn)     linksHTML += `<a href="${paper.ssrn}" ${stop}>SSRN</a>`;
+            // One "Paper" button wherever the paper lives (SSRN, arXiv, a PDF);
+            // ssrn/pdf are still read so older entries keep working.
+            const paperUrl = paper.link || paper.ssrn || paper.pdf;
+            if (paperUrl)       linksHTML += `<a href="${paperUrl}" ${stop}>Paper</a>`;
             if (paper.slides)   linksHTML += `<a href="ppt/${paper.slides}" ${stop}>Slides</a>`;
             if (paper.appendix) linksHTML += `<a href="${paper.appendix}" ${stop}>Appendix</a>`;
         }
@@ -178,9 +180,12 @@ document.addEventListener('DOMContentLoaded', function() {
     // ===================================
     // POPULATE WORK IN PROGRESS
     // ===================================
+    // Hidden entirely when there is nothing in progress to show
     const wipList = document.querySelector('.wip-list');
     if (wipList) {
-        wipList.innerHTML = CONFIG.workInProgress.map(buildPaperHTML).join('');
+        const wip = CONFIG.workInProgress || [];
+        if (wip.length) wipList.innerHTML = wip.map(buildPaperHTML).join('');
+        else document.querySelector('#work-in-progress')?.remove();
     }
 
     // ===================================
