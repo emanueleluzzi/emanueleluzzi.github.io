@@ -82,7 +82,7 @@ const CONFIG = {
                 "USI Lugano, Brown-Bag"
             ],
             // link: the paper itself (SSRN, arXiv or a PDF) — shown as the "Paper" button
-            link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5634612",
+            link: "https://papers.ssrn.com/sol3/Delivery.cfm?abstractid=5634612",
             slides: "",
             figure: "images/LSDFvNPO paper_pic.png",
             figureCaption: ""

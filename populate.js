@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // ===================================
     const papersList = document.querySelector('.papers-list');
     if (papersList) {
-        papersList.innerHTML = CONFIG.papers.map(buildPaperHTML).join('');
+        papersList.innerHTML = CONFIG.papers.map(p => buildPaperHTML(p)).join('');
     }
 
     // ===================================
@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const wipList = document.querySelector('.wip-list');
     if (wipList) {
         const wip = CONFIG.workInProgress || [];
-        if (wip.length) wipList.innerHTML = wip.map(buildPaperHTML).join('');
+        if (wip.length) wipList.innerHTML = wip.map(p => buildPaperHTML(p)).join('');
         else document.querySelector('#work-in-progress')?.remove();
     }
 

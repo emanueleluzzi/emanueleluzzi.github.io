@@ -166,9 +166,20 @@ h2 {
     font-weight: 600;
     margin-bottom: var(--space-sm);
     padding-left: var(--space-3xs);
-    color: #6b7785;
+    color: var(--primary-color);
     letter-spacing: 1.2px;
     text-transform: uppercase;
+}
+
+/* Short accent bar under each section name so it stands off the grey ground */
+h2::after {
+    content: "";
+    display: block;
+    width: var(--space-md);
+    height: 3px;
+    margin-top: var(--space-2xs);
+    border-radius: 2px;
+    background: var(--link-color);
 }
 
 /* ===================================
